@@ -23,6 +23,7 @@ Zatvara #
 
 ## Kontrolna lista
 
+- [ ] Svi commit-ovi imaju `Signed-off-by` (`git commit -s`)
 - [ ] `ruff check .` i `ruff format --check .` prolaze
 - [ ] `pytest` prolazi
 - [ ] `make -C dsp test` prolazi (ako je mijenjan C kod)

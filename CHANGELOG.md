@@ -8,5 +8,6 @@ Format prati [Keep a Changelog](https://keepachangelog.com/hr/1.1.0/), a verzije
 ### Dodato
 - Struktura repozitorija, CI (ruff, pytest, C testovi), šabloni za issue i pull request,
   labele i milestone-ovi definisani kao kod.
+- Provjera potpisa commit-ova (DCO, `Signed-off-by`) u pull request-ovima.
 - Geometrija: razlike vremena dolaska (TDOA) i fizička granica, u Pythonu i u C jezgru.
 - Model FDM multipleksa (modulator) za sintetičke testove.

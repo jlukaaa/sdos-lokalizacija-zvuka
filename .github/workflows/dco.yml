@@ -1,0 +1,45 @@
+name: DCO
+
+# Svaki commit u pull request-u mora imati red "Signed-off-by: Ime <email>"
+# (git commit -s), kojim autor potvrđuje da je kod njegov (Developer Certificate of Origin).
+on:
+  pull_request:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+jobs:
+  signed-off-by:
+    name: Signed-off-by u svim commit-ovima
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Provjera commit-ova u PR-u
+        env:
+          BAZA: ${{ github.event.pull_request.base.sha }}
+          VRH: ${{ github.event.pull_request.head.sha }}
+        run: |
+          greske=0
+          for c in $(git rev-list --no-merges "$BAZA..$VRH"); do
+            autor_email=$(git log -1 --format='%ae' "$c")
+            poruka=$(git log -1 --format='%B' "$c")
+            if [[ "$autor_email" == *"[bot]@users.noreply.github.com" ]]; then
+              # botovi (Dependabot) potpisuju se drugom adresom: dovoljan je bilo koji Signed-off-by
+              uzorak="^Signed-off-by: .+<.+>"
+            else
+              uzorak="^Signed-off-by: .*<${autor_email}>"
+            fi
+            if grep -qiE "$uzorak" <<< "$poruka"; then
+              echo "OK     $(git log -1 --format='%h %s' "$c")"
+            else
+              echo "::error::Commit $(git log -1 --format='%h %s' "$c") nema Signed-off-by autora (${autor_email})"
+              greske=1
+            fi
+          done
+          if [ "$greske" -ne 0 ]; then
+            echo "Ispravka: git rebase --signoff $BAZA  pa  git push --force-with-lease"
+            exit 1
+          fi
