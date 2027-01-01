@@ -11,3 +11,4 @@ Format prati [Keep a Changelog](https://keepachangelog.com/hr/1.1.0/), a verzije
 - Provjera potpisa commit-ova (DCO, `Signed-off-by`) u pull request-ovima.
 - Geometrija: razlike vremena dolaska (TDOA) i fizička granica, u Pythonu i u C jezgru.
 - Model FDM multipleksa (modulator) za sintetičke testove.
+- Učitavanje snimaka: `scenario.json` (uključujući raspored grupa mreže), korisni dio `fdm.wav`, `microphones.wav` i `ground_truth.csv`.
