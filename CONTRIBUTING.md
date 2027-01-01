@@ -50,6 +50,19 @@ test(dsp): provjera kašnjenja FIR filtra
 perf(dsp): decimacija prije korelacije (8x manje operacija)
 ```
 
+## Potpis commit-ova (Signed-off-by)
+
+Svaki commit se pravi sa `-s`, čime se na kraj poruke dodaje red
+`Signed-off-by: Ime Prezime <email>` (Developer Certificate of Origin):
+
+```bash
+git commit -s -m "feat(python): ..."
+```
+
+Workflow **DCO** odbija pull request u kojem neki commit nema taj red. Zaboravljen potpis
+na posljednjem commit-u: `git commit --amend -s --no-edit`; na više commit-ova u grani:
+`git rebase --signoff dev`, pa `git push --force-with-lease`.
+
 ## Prije pull request-a
 
 ```bash
