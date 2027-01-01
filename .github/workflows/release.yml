@@ -13,7 +13,7 @@ jobs:
   izdanje:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Izdvoji opis verzije iz CHANGELOG.md
         run: |
           verzija="${GITHUB_REF_NAME#v}"
