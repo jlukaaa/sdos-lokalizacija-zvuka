@@ -22,7 +22,7 @@ jobs:
             u && /^## \[/ {exit}
             u {print}' CHANGELOG.md > opis.md
           [ -s opis.md ] || echo "Verzija ${GITHUB_REF_NAME}" > opis.md
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           body_path: opis.md
           files: docs/izvjestaj/*.pdf
