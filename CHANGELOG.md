@@ -1,0 +1,12 @@
+# Istorija promjena
+
+Format prati [Keep a Changelog](https://keepachangelog.com/hr/1.1.0/), a verzije
+[semantičko verzionisanje](https://semver.org/).
+
+## [Neobjavljeno]
+
+### Dodato
+- Struktura repozitorija, CI (ruff, pytest, C testovi), šabloni za issue i pull request,
+  labele i milestone-ovi definisani kao kod.
+- Geometrija: razlike vremena dolaska (TDOA) i fizička granica, u Pythonu i u C jezgru.
+- Model FDM multipleksa (modulator) za sintetičke testove.

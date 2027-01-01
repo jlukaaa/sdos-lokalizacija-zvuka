@@ -1,0 +1,44 @@
+name: Milestone-ovi
+
+# Pokreće se ručno (Actions → Milestone-ovi → Run workflow). Pravi milestone-ove iz plana
+# rada; postojeći se ne dupliraju, već im se ažuriraju opis i rok.
+on:
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  napravi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const plan = [
+              { title: "M1 Razdvajanje mikrofona i kalibracija",
+                due_on: "2027-01-08T22:00:00Z",
+                description: "Python prototip: učitavanje snimaka, FIR filtri, demodulacija, poravnanje kašnjenja, kalibracija (13,5 / -8,25 / 25,75 odmjeraka)." },
+              { title: "M2 Lokalizacija svih snimaka u Pythonu",
+                due_on: "2027-01-15T22:00:00Z",
+                description: "Korelacija (direktno i FFT), TDOA ispod jednog odmjerka, položaj, pouzdanost, snimci 02-07 i analiza grešaka." },
+              { title: "M3 Obrada u realnom vremenu na ADSP-21489",
+                due_on: "2027-01-22T22:00:00Z",
+                description: "Prenos na ploču: blok-obrada bez gubitka podataka, sinhronizacija preko chirp-a, slanje rezultata na računar." },
+              { title: "M4 Optimizacija i izvještaj",
+                due_on: "2027-01-28T22:00:00Z",
+                description: "Mjerenje ciklusa, usko grlo, poređenje pristupa, izvještaj u PDF-u i predaja." },
+            ];
+            const postojeci = await github.paginate(github.rest.issues.listMilestones,
+              { ...context.repo, state: "all" });
+            for (const m of plan) {
+              const stari = postojeci.find(p => p.title === m.title);
+              if (stari) {
+                await github.rest.issues.updateMilestone({ ...context.repo,
+                  milestone_number: stari.number, description: m.description, due_on: m.due_on });
+                core.info(`Ažuriran: ${m.title}`);
+              } else {
+                await github.rest.issues.createMilestone({ ...context.repo, ...m });
+                core.info(`Napravljen: ${m.title}`);
+              }
+            }

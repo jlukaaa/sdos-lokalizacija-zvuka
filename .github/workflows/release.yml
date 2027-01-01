@@ -1,0 +1,29 @@
+name: Izdanje
+
+# Oznaka verzije (npr. v1.0.0) na grani main pravi GitHub Release sa opisom iz CHANGELOG.md
+# i prilaže izvještaj ako postoji u docs/izvjestaj/*.pdf.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  izdanje:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Izdvoji opis verzije iz CHANGELOG.md
+        run: |
+          verzija="${GITHUB_REF_NAME#v}"
+          awk -v v="$verzija" '
+            $0 ~ "^## \\[" v "\\]" {u=1; next}
+            u && /^## \[/ {exit}
+            u {print}' CHANGELOG.md > opis.md
+          [ -s opis.md ] || echo "Verzija ${GITHUB_REF_NAME}" > opis.md
+      - uses: softprops/action-gh-release@v2
+        with:
+          body_path: opis.md
+          files: docs/izvjestaj/*.pdf
+          fail_on_unmatched_files: false
