@@ -16,6 +16,7 @@ Osnovni put se zato dodatno kasni za kašnjenje PO filtra, pa oba puta imaju
 isto ukupno kašnjenje D = kašnjenje(NF) + kašnjenje(PO). Svaka razlika bi se
 pogrešno protumačila kao razlika vremena dolaska (1 odmjerak = 7,15 mm).
 """
+
 from __future__ import annotations
 
 import numpy as np
@@ -29,12 +30,13 @@ def ukupno_kasnjenje(h_nf: np.ndarray, h_po: np.ndarray) -> int:
     """Kašnjenje oba puta obrade u odmjerncima (jednako za osnovni i modulisani put)."""
     return kasnjenje(h_nf) + kasnjenje(h_po)
 
+
 def razdvoji_kanal(
-        kanal: np.ndarray,
-        par: ParametriFDM = PODRAZUMIJEVANI,
-        h_nf: np.ndarray | None = None,
-        h_po: np.ndarray | None = None,
-        n0: int = 0,
+    kanal: np.ndarray,
+    par: ParametriFDM = PODRAZUMIJEVANI,
+    h_nf: np.ndarray | None = None,
+    h_po: np.ndarray | None = None,
+    n0: int = 0,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Razdvaja jedan kanal na mikrofon iz osnovnog i mikrofon iz modulisanog opsega.
 
@@ -67,13 +69,14 @@ def razdvoji_kanal(
 
     return osnovni / par.a, (omotac / par.b - 1.0) / par.mu
 
+
 def razdvoji_mikrofone(
-        lijevi: np.ndarray,
-        desni: np.ndarray,
-        par: ParametriFDM = PODRAZUMIJEVANI,
-        h_nf: np.ndarray | None = None,
-        h_po: np.ndarray | None = None,
-        poravnaj: bool = True,
+    lijevi: np.ndarray,
+    desni: np.ndarray,
+    par: ParametriFDM = PODRAZUMIJEVANI,
+    h_nf: np.ndarray | None = None,
+    h_po: np.ndarray | None = None,
+    poravnaj: bool = True,
 ) -> np.ndarray:
     """Četiri mikrofona x0, x1, x2, x3 kao niz oblika (N, 4).
 
