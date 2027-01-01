@@ -26,13 +26,15 @@ jobs:
           for c in $(git rev-list --no-merges "$BAZA..$VRH"); do
             autor_email=$(git log -1 --format='%ae' "$c")
             poruka=$(git log -1 --format='%B' "$c")
+            potpisi=$(grep -iE '^Signed-off-by: .+<.+>' <<< "$poruka" || true)
             if [[ "$autor_email" == *"[bot]@users.noreply.github.com" ]]; then
               # botovi (Dependabot) potpisuju se drugom adresom: dovoljan je bilo koji Signed-off-by
-              uzorak="^Signed-off-by: .+<.+>"
+              potpisan=$([ -n "$potpisi" ] && echo 1 || echo 0)
             else
-              uzorak="^Signed-off-by: .*<${autor_email}>"
+              # email se poredi kao obican tekst (-F): adresa moze sadrzati +, . i slicne znakove
+              potpisan=$(grep -qiF "<${autor_email}>" <<< "$potpisi" && echo 1 || echo 0)
             fi
-            if grep -qiE "$uzorak" <<< "$poruka"; then
+            if [ "$potpisan" = 1 ]; then
               echo "OK     $(git log -1 --format='%h %s' "$c")"
             else
               echo "::error::Commit $(git log -1 --format='%h %s' "$c") nema Signed-off-by autora (${autor_email})"
