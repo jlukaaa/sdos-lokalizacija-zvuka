@@ -1,0 +1,16 @@
+# Normalizacija krajeva redova: u repou LF, na Windowsu Git sam pretvara
+* text=auto eol=lf
+
+# Windows skripte moraju imati CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binarni fajlovi
+*.wav binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.docx binary
+*.dxe binary
+*.doj binary

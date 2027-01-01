@@ -1,0 +1,45 @@
+name: Zadatak
+description: Nova funkcionalnost, korak obrade ili analiza
+title: "[Zadatak] "
+labels: ["tip: funkcionalnost"]
+body:
+  - type: textarea
+    id: cilj
+    attributes:
+      label: Cilj
+      description: Šta treba da bude urađeno i zašto (veza sa tekstom projektnog zadatka).
+    validations:
+      required: true
+  - type: dropdown
+    id: oblast
+    attributes:
+      label: Oblast
+      options:
+        - Python prototip
+        - C jezgro / ADSP-21489
+        - Alati (slanje, prijem)
+        - Analiza rezultata
+        - Izvještaj
+        - Repozitorij / CI
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Plan rada
+      description: Koraci, po jedan u redu.
+      value: |
+        - [ ]
+        - [ ]
+  - type: textarea
+    id: kriterij
+    attributes:
+      label: Kriterijum završetka
+      description: Kako se provjerava da je urađeno (test, snimak, broj, grafik).
+      placeholder: "npr. kalibracija daje 13,5 / -8,25 / 25,75 odmjeraka sa greškom < 0,1"
+    validations:
+      required: true
+  - type: textarea
+    id: napomene
+    attributes:
+      label: Napomene

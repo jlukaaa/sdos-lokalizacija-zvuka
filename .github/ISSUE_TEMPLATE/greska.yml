@@ -1,0 +1,43 @@
+name: Greška
+description: Nešto ne radi ili daje pogrešan rezultat
+title: "[Greška] "
+labels: ["tip: greška"]
+body:
+  - type: textarea
+    id: opis
+    attributes:
+      label: Opis greške
+    validations:
+      required: true
+  - type: textarea
+    id: koraci
+    attributes:
+      label: Koraci za ponavljanje
+      value: |
+        1.
+        2.
+    validations:
+      required: true
+  - type: textarea
+    id: ocekivano
+    attributes:
+      label: Očekivano i dobijeno
+      description: Brojevi, ispis iz konzole, grafik.
+    validations:
+      required: true
+  - type: dropdown
+    id: gdje
+    attributes:
+      label: Gdje se javlja
+      multiple: true
+      options:
+        - Python prototip
+        - C jezgro (računar)
+        - ADSP-21489 (ploča)
+        - Simulator (CCES)
+        - Analiza rezultata
+  - type: input
+    id: snimak
+    attributes:
+      label: Snimak
+      placeholder: "npr. 05_moving_drone"

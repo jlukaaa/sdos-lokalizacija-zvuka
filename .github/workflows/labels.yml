@@ -1,0 +1,22 @@
+name: Labele
+
+# Labele su definisane u .github/labels.yml; svaka izmjena tog fajla na grani dev ili main
+# automatski ažurira labele na GitHubu.
+on:
+  push:
+    branches: [main, dev]
+    paths: [".github/labels.yml"]
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  sinhronizacija:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EndBug/label-sync@v2
+        with:
+          config-file: .github/labels.yml
+          delete-other-labels: false

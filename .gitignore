@@ -1,0 +1,51 @@
+# --- Snimci iz projektnog zadatka (dostavlja ih predmetni nastavnik, ne commit-uju se) ---
+data/audio/
+*.wav
+
+# --- Rezultati: commit-uju se samo oni iz kojih su dobijeni grafici u izvještaju ---
+results/**
+!results/README.md
+!results/konacni/
+!results/konacni/**
+
+# --- CrossCore Embedded Studio ---
+.metadata/
+**/Debug/
+**/Release/
+**/.settings/
+*.doj
+*.dxe
+*.ldr
+*.map
+*.xml.bak
+RemoteSystemsTempFiles/
+
+# --- C build na računaru ---
+dsp/build/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# --- MATLAB ---
+*.asv
+*.mex*
+
+# --- Izvještaj (Word privremeni fajlovi) ---
+~$*
+*.tmp
+
+# --- Operativni sistem i editori ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
