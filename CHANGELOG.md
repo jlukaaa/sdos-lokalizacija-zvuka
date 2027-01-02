@@ -15,3 +15,4 @@ Format prati [Keep a Changelog](https://keepachangelog.com/hr/1.1.0/), a verzije
 - FIR filtri linearne faze za razdvajanje opsega (NF do 2,5 kHz, PO 7,5–12,5 kHz, gušenje oko 90 dB).
 - Razdvajanje četiri mikrofona: kvadraturna demodulacija i poravnanje kašnjenja osnovnog i modulisanog puta.
 - Procjena kašnjenja međukorelacijom (FFT) sa interpolacijom vrha parabolom.
+- Kalibracija na snimku `01_calibration`: poređenje sa `microphones.wav` i izmjerena kašnjenja 13,500 / −8,249 / 25,751 odmjeraka.
